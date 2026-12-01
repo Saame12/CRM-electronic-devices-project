@@ -22,9 +22,27 @@ test('Valid customer birthdays do not create an empty invalid-age cohort',()=>{
  assert.equal(d.byAge.reduce((sum,x)=>sum+x.total,0),d.total);
  assert.equal(buildOverview([],[],[],now).customers.byAge.some(x=>x.label==='Chưa có ngày sinh hợp lệ'),false);
 });
+<<<<<<< HEAD
 test('Average uses all individual ratings, hidden feedback remains counted',()=>{
  const d=buildOverview([], [feedback('a',5),feedback('b',5),feedback('c',1,{product_id:'laptop',product_name:'Laptop',is_hidden:1,status:'RESOLVED',feedback_type:'Báo lỗi / Khiếu nại'})],[],now).feedback;
  assert.equal(d.averageRating,3.7);assert.equal(d.satisfactionRate,66.7);assert.equal(d.total,3);assert.equal(d.hidden,1);assert.equal(d.pending,2);assert.equal(d.resolutionRate,33.3);assert.equal(d.respondents,1);assert.equal(d.byProduct.find(x=>x.id==='laptop').complaints,1);
+=======
+test('Only quality feedback counts toward stars, with both generations of complaint labels counted',()=>{
+ const d=buildOverview([], [
+   feedback('a',5,{feedback_type:'Đánh giá Chất lượng'}),
+   feedback('b',5,{feedback_type:'Khen ngợi'}),
+   feedback('c',1,{feedback_type:'Góp ý'}),
+   feedback('d',5,{product_id:'laptop',product_name:'Laptop',is_hidden:1,status:'RESOLVED',feedback_type:'Báo lỗi / Khiếu nại'}),
+   feedback('e',null,{product_id:'laptop',product_name:'Laptop',feedback_type:'Khiếu nại / Báo lỗi'}),
+   feedback('f',1,{feedback_type:'Câu hỏi'})
+ ],[],now).feedback;
+ assert.equal(d.averageRating,3.7);assert.equal(d.satisfactionRate,66.7);assert.equal(d.rated,3);
+ assert.equal(d.total,6);assert.equal(d.hidden,1);assert.equal(d.pending,5);assert.equal(d.complaints,2);
+ assert.equal(d.byProduct.find(x=>x.id==='laptop').complaints,2);
+ assert.equal(d.byProduct.find(x=>x.id==='laptop').averageRating,null);
+ assert.equal(d.byType.find(x=>x.label==='Đánh giá Chất lượng').total,3);
+ assert.equal(d.byType.find(x=>x.label==='Khiếu nại / Báo lỗi').total,2);
+>>>>>>> fc8e87c (Last push before Close the Project)
 });
 test('Completion denominator matches recipients, not all respondents',()=>{
  const items=buildOverview([],[],[{id:'a',status:'OPEN',due_day:'2026-10-19',recipients:2,responses:4,matched_responses:1},{id:'b',status:'OPEN',due_day:'2026-10-20',recipients:0,responses:2,matched_responses:0},{id:'c',status:'CLOSED',due_day:'2026-10-19',recipients:1,responses:1,matched_responses:1}],now).surveys.items;

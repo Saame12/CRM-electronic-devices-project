@@ -132,7 +132,11 @@ function buildDemo(now = new Date(), uuid = randomUUID, { completeCustomers = fa
     category: name.startsWith('PC') ? 'PC' : 'Laptop'
   }));
   const feedback = [];
+<<<<<<< HEAD
   const types = ['Góp ý', 'Khen ngợi', 'Báo lỗi / Khiếu nại', 'Câu hỏi'];
+=======
+  const { feedbackTypes: types, qualityFeedback } = require('../crm-domain');
+>>>>>>> fc8e87c (Last push before Close the Project)
   const bodies = [
     'Tôi mong cửa hàng bổ sung hướng dẫn chọn cấu hình và so sánh sản phẩm rõ hơn.',
     'Sản phẩm hoạt động ổn định, nhân viên tư vấn nhiệt tình và giao hàng đúng hẹn.',
@@ -153,8 +157,13 @@ function buildDemo(now = new Date(), uuid = randomUUID, { completeCustomers = fa
       id: uuid(),
       customer_id: customers[i % customers.length].id,
       product_id: products[i % products.length].id,
+<<<<<<< HEAD
       feedback_type: types[i % 4],
       rating: [5, 4, 3, 2, 1][i % 5],
+=======
+      feedback_type: types[i % types.length],
+      rating: types[i % types.length] === qualityFeedback ? [5, 4, 3, 2, 1][i % 5] : null,
+>>>>>>> fc8e87c (Last push before Close the Project)
       title: [
         'Đề xuất cải thiện',
         'Đánh giá trải nghiệm',

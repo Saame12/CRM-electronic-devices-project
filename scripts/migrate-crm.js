@@ -18,7 +18,11 @@ async function main() {
     await require('../customer-retention').ensureSchema(c);
     await require('../customer-need').ensureSchema(c);
     console.log(
+<<<<<<< HEAD
       'Đã kiểm tra sở thích, cấu hình nhận khách mới và phạm vi khảo sát; giữ nguyên các bản ghi nghiệp vụ.'
+=======
+      'Đã cập nhật cấu trúc CRM, chuẩn hóa loại phản hồi và lưu câu trả lời cũ vào lịch sử trao đổi.'
+>>>>>>> fc8e87c (Last push before Close the Project)
     );
   } finally {
     await c.end();

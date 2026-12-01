@@ -31,6 +31,10 @@ async function setupDatabase(name = databaseName()) {
   try {
     await connection.query(schemaSQL(name));
     await require('../birth-date-schema').ensureSchema(connection);
+<<<<<<< HEAD
+=======
+    await require('../feedback-service').ensureSchema(connection);
+>>>>>>> fc8e87c (Last push before Close the Project)
     return connection;
   } catch (error) {
     await connection.end();

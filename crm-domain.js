@@ -68,5 +68,36 @@
       return false;
     return true;
   }
+<<<<<<< HEAD
   return { needs, interests, today, iso, age, interestIds, matches };
+=======
+  function productLabel(name) {
+    return String(name ?? '').replace(/^(PC .+ )Backline ([GDO]\d+)$/, '$1Stark INC $2');
+  }
+  const [qualityFeedback, complaintFeedback, questionFeedback] = [
+    'Đánh giá Chất lượng',
+    'Khiếu nại / Báo lỗi',
+    'Câu hỏi'
+  ];
+  const feedbackTypes = [qualityFeedback, complaintFeedback, questionFeedback];
+  function feedbackType(value) {
+    if (value === 'Góp ý' || value === 'Khen ngợi') return qualityFeedback;
+    if (value === 'Báo lỗi / Khiếu nại') return complaintFeedback;
+    return value;
+  }
+  return {
+    needs,
+    interests,
+    today,
+    iso,
+    age,
+    interestIds,
+    matches,
+    productLabel,
+    qualityFeedback,
+    complaintFeedback,
+    feedbackTypes,
+    feedbackType
+  };
+>>>>>>> fc8e87c (Last push before Close the Project)
 });

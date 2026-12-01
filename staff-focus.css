@@ -3,51 +3,96 @@
  */
 :root {
   color-scheme: light;
+<<<<<<< HEAD
   --navy: #263e4a;
   --blue: #365d78;
   --bg: #eef2ef;
   --surface: #fbfcfa;
   --line: #d3ddd7;
+=======
+  --navy: #173441;
+  --blue: #176257;
+  --bg: #f1f5f4;
+  --surface: #ffffff;
+  --line: #d7e2df;
+>>>>>>> fc8e87c (Last push before Close the Project)
   --text: #23343b;
   --muted: #52646a;
   --ok: #286044;
   --warn: #825315;
   --bad: #a4313d;
+<<<<<<< HEAD
   --shadow: 0 3px 16px #263e4a05;
   --focus-soft: #e5edf3;
+=======
+  --shadow: 0 4px 18px #1734410a;
+  --focus-soft: #e3f1ed;
+>>>>>>> fc8e87c (Last push before Close the Project)
 }
 body {
   font-size: 15px;
   line-height: 1.65;
 }
 .top {
+<<<<<<< HEAD
   background: #f7f9f6;
 }
 .sidebar {
   background: #e7ede8;
+=======
+  background: var(--surface);
+}
+.sidebar {
+  background: #173441;
+  color: #f4fbfa;
+  border-color: #173441;
+>>>>>>> fc8e87c (Last push before Close the Project)
 }
 .brand,
 .table b {
   color: var(--navy);
 }
+<<<<<<< HEAD
 .sidebar-label,
 .sidebar-foot,
 .sidebar-foot small,
+=======
+>>>>>>> fc8e87c (Last push before Close the Project)
 .workspace-breadcrumb {
   color: var(--muted);
   font-size: 12px;
 }
+<<<<<<< HEAD
 .sidebar-heading small,
+=======
+>>>>>>> fc8e87c (Last push before Close the Project)
 .identity-name small {
   color: var(--muted);
   font-size: 12px;
 }
+<<<<<<< HEAD
 .staff-nav button {
   color: #40565c;
+=======
+.sidebar-label,
+.sidebar-foot,
+.sidebar-foot small,
+.sidebar-heading small {
+  color: #b4cdd0;
+}
+.workspace-mark,
+.brand-monogram {
+  background: linear-gradient(145deg, #26756b, #174e50);
+  color: #fff;
+}
+.staff-nav button {
+  color: #d4e5e5;
+>>>>>>> fc8e87c (Last push before Close the Project)
   font-size: 14px;
   line-height: 1.55;
 }
 .staff-nav button:hover {
+<<<<<<< HEAD
   background: #f3f6f1;
   color: var(--navy);
 }
@@ -55,6 +100,15 @@ body {
   color: #294e68;
   background: #dce7ed;
   box-shadow: inset 3px 0 var(--blue);
+=======
+  background: #244852;
+  color: #fff;
+}
+.staff-nav button.on {
+  color: #ffffff;
+  background: #2b5059;
+  box-shadow: inset 3px 0 #71c8b6;
+>>>>>>> fc8e87c (Last push before Close the Project)
   font-weight: 750;
 }
 .nav-symbol {
@@ -121,8 +175,13 @@ input[type='radio'] {
   font-weight: 700;
 }
 .btn.primary:hover {
+<<<<<<< HEAD
   background: #294b63;
   border-color: #294b63;
+=======
+  background: #104d47;
+  border-color: #104d47;
+>>>>>>> fc8e87c (Last push before Close the Project)
 }
 .btn.danger {
   background: #faedf0;
@@ -143,6 +202,49 @@ input[type='radio'] {
   background: var(--surface);
   border-color: var(--line);
 }
+<<<<<<< HEAD
+=======
+.login {
+  border-top: 4px solid var(--blue);
+  box-shadow: 0 20px 55px #17344113;
+}
+.account-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.feedback-thread {
+  display: grid;
+  gap: 10px;
+  margin-block: 16px;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--line);
+}
+.feedback-message {
+  background: var(--focus-soft);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.feedback-message small {
+  display: inline-block;
+  margin-inline-start: 9px;
+  color: var(--muted);
+}
+.feedback-message p {
+  margin-block: 5px 0;
+}
+.feedback-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.table td:last-child .account-row-actions .btn {
+  margin: 0;
+}
+.table-wrap:focus-visible {
+  outline-offset: -3px;
+}
+>>>>>>> fc8e87c (Last push before Close the Project)
 #accountFilters,
 .rpt-filters {
   background: #f0f4ef;
@@ -346,15 +448,36 @@ input[type='radio'] {
   background: #ac8951;
 }
 :focus-visible {
+<<<<<<< HEAD
   outline: 3px solid #365d78;
   outline-offset: 3px;
 }
+=======
+  outline: 3px solid #238677;
+  outline-offset: 3px;
+}
+.staff-nav :focus-visible {
+  outline: 2px solid #98e0d2;
+  outline-offset: -2px;
+}
+@media (max-width: 780px) {
+  .staff-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+>>>>>>> fc8e87c (Last push before Close the Project)
 @media (max-width: 760px) {
   .staff-nav button {
     font-size: 13px;
   }
   .staff-nav button.on {
+<<<<<<< HEAD
     box-shadow: inset 0 -3px var(--blue);
+=======
+    box-shadow: inset 0 -3px #71c8b6;
+>>>>>>> fc8e87c (Last push before Close the Project)
   }
   input,
   select,

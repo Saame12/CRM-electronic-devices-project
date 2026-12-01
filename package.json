@@ -1,7 +1,11 @@
 {
   "name": "fe-httt-trong-dn-main",
   "version": "1.0.0",
+<<<<<<< HEAD
   "description": "Backline CRM: quản lý khách hàng, phản hồi sản phẩm, khảo sát và báo cáo.",
+=======
+  "description": "Stark INC: quản lý khách hàng, phản hồi sản phẩm, khảo sát và báo cáo.",
+>>>>>>> fc8e87c (Last push before Close the Project)
   "main": "app.js",
   "scripts": {
     "test": "node --test scripts/*.test.js",

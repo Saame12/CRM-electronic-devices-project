@@ -25,7 +25,11 @@ async function editor() {
   const form = {
     // Reproduce a named control shadowing the native form.id property.
     id: { name: 'id' }, getAttribute: () => 'fbEdit', dataset: {},
+<<<<<<< HEAD
     values: { feedbackId: 'f', revision: '2', prod: 'PC Gaming Backline G2', type: 'Góp ý', rate: '4', title: 'Sửa', body: 'Nội dung mới' },
+=======
+    values: { feedbackId: 'f', revision: '2', prod: 'PC Gaming Backline G2', type: 'Đánh giá Chất lượng', rate: '4', title: 'Sửa', body: 'Nội dung mới' },
+>>>>>>> fc8e87c (Last push before Close the Project)
     querySelector: s => s === '[data-form-error]' ? error : button
   };
   vm.runInContext("me={id:'customer',email:'customer@test.invalid'};feedbackEditing='f';render=()=>{};toast=()=>{}", c);

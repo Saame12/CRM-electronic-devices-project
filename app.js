@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 let feedbackEditing = null;
 function productPicker(id, selected = '') {
   return `<div class="product-picker" data-product-picker><label for="${id}-search">Sản phẩm</label><div class="product-search-row"><input id="${id}-search" type="search" name="productSearch" value="${esc(selected)}" placeholder="Nhập tên sản phẩm, ví dụ Lenovo" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-options" data-product-search><button type="button" data-product-toggle aria-label="Mở danh sách sản phẩm" title="Mở danh sách sản phẩm">▾</button></div><input type="hidden" name="prod" value="${esc(selected)}"><div id="${id}-options" class="product-options" role="listbox" aria-label="Sản phẩm phù hợp" hidden></div><small class="mu">Nhập tên để lọc, sau đó chọn sản phẩm trong danh sách.</small></div>`;
+=======
+let feedbackEditing = null, feedbackReplying = null;
+function productPicker(id, selected = '') {
+  return `<div class="product-picker" data-product-picker><label for="${id}-search">Sản phẩm</label><div class="product-search-row"><input id="${id}-search" type="search" name="productSearch" value="${esc(CrmDomain.productLabel(selected))}" placeholder="Nhập tên sản phẩm, ví dụ Lenovo" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-options" data-product-search><button type="button" data-product-toggle aria-label="Mở danh sách sản phẩm" title="Mở danh sách sản phẩm">▾</button></div><input type="hidden" name="prod" value="${esc(selected)}"><div id="${id}-options" class="product-options" role="listbox" aria-label="Sản phẩm phù hợp" hidden></div><small class="mu">Nhập tên để lọc, sau đó chọn sản phẩm trong danh sách.</small></div>`;
+>>>>>>> fc8e87c (Last push before Close the Project)
 }
 function matchingProducts(query) {
   const fold = (v) =>
@@ -10,7 +16,15 @@ function matchingProducts(query) {
       .replace(/đ/gi, 'd')
       .toLowerCase();
   const words = fold(query).trim().split(/\s+/).filter(Boolean);
+<<<<<<< HEAD
   return PRODS.filter((p) => words.every((word) => fold(p).includes(word)));
+=======
+  return PRODS.filter((product) => {
+    const label = fold(CrmDomain.productLabel(product));
+    const catalogName = fold(product);
+    return words.every((word) => label.includes(word) || catalogName.includes(word));
+  });
+>>>>>>> fc8e87c (Last push before Close the Project)
 }
 function closeProductPicker(picker) {
   picker.querySelector('[role="listbox"]').hidden = true;
@@ -27,7 +41,11 @@ function showProductOptions(picker, all = false) {
     ? matches
         .map(
           (p, i) =>
+<<<<<<< HEAD
             `<button type="button" id="${list.id}-${i}" role="option" aria-selected="${picker.querySelector('[name="prod"]').value === p}" data-product-option="${esc(p)}">${esc(p)}</button>`
+=======
+            `<button type="button" id="${list.id}-${i}" role="option" aria-selected="${picker.querySelector('[name="prod"]').value === p}" data-product-option="${esc(p)}">${esc(CrmDomain.productLabel(p))}</button>`
+>>>>>>> fc8e87c (Last push before Close the Project)
         )
         .join('')
     : '<p role="status">Không tìm thấy sản phẩm phù hợp.</p>';
@@ -37,16 +55,26 @@ function showProductOptions(picker, all = false) {
   delete input.dataset.activeIndex;
 }
 function selectProduct(picker, product) {
+<<<<<<< HEAD
   picker.querySelector('[data-product-search]').value = product;
+=======
+  picker.querySelector('[data-product-search]').value = CrmDomain.productLabel(product);
+>>>>>>> fc8e87c (Last push before Close the Project)
   picker.querySelector('[name="prod"]').value = product;
   closeProductPicker(picker);
 }
 document.addEventListener('input', (e) => {
   if (!e.target.matches('[data-product-search]')) return;
   const picker = e.target.closest('[data-product-picker]');
+<<<<<<< HEAD
   picker.querySelector('[name="prod"]').value = PRODS.includes(e.target.value.trim())
     ? e.target.value.trim()
     : '';
+=======
+  const value = e.target.value.trim();
+  picker.querySelector('[name="prod"]').value =
+    PRODS.find((product) => product === value || CrmDomain.productLabel(product) === value) || '';
+>>>>>>> fc8e87c (Last push before Close the Project)
   showProductOptions(picker);
 });
 document.addEventListener('focusin', (e) => {
@@ -102,7 +130,11 @@ document.addEventListener('keydown', (e) => {
   options[index].scrollIntoView({ block: 'nearest' });
 });
 function feedbackEditForm(f) {
+<<<<<<< HEAD
   return `<form id="fbEdit" class="card"><h3>Chỉnh sửa phản hồi</h3><p class="mu">Lưu thay đổi sẽ xóa câu trả lời cũ của Quản lý và chuyển về Tiếp nhận.</p><input type="hidden" name="feedbackId" value="${esc(f.id)}"><input type="hidden" name="revision" value="${Number(f.revision) || 0}">${productPicker('feedback-edit-product', f.prod)}<label>Loại phản hồi<select name="type">${FTYPE.map((t) => `<option${t === f.type ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label><label>Đánh giá<select name="rate">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}"${n === Number(f.rate) ? ' selected' : ''}>${n} sao</option>`).join('')}</select></label><label>Tiêu đề<input name="title" maxlength="80" value="${esc(f.title)}"></label><label>Nội dung<textarea name="body" maxlength="5000" required>${esc(f.body)}</textarea></label><div class="err" role="alert" data-form-error></div><button type="submit" class="btn pri">Lưu thay đổi</button> <button type="button" class="btn sm" data-act="feedback-cancel">Hủy</button></form>`;
+=======
+  return `<form id="fbEdit" class="card"><h3>Chỉnh sửa phản hồi</h3><p class="mu">Lưu thay đổi sẽ chuyển phản hồi về Tiếp nhận và giữ lịch sử trao đổi.</p><input type="hidden" name="feedbackId" value="${esc(f.id)}"><input type="hidden" name="revision" value="${Number(f.revision) || 0}">${productPicker('feedback-edit-product', f.prod)}<label>Loại phản hồi<select name="type">${FTYPE.map((t) => `<option${t === f.type ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label><label data-feedback-rating${f.type === CrmDomain.qualityFeedback ? '' : ' hidden'}>Đánh giá<select name="rate"><option value="">Chọn số sao</option>${[1, 2, 3, 4, 5].map((n) => `<option value="${n}"${n === Number(f.rate) ? ' selected' : ''}>${n} sao</option>`).join('')}</select></label><label>Tiêu đề<input name="title" maxlength="80" value="${esc(f.title)}"></label><label>Nội dung<textarea name="body" maxlength="5000" required>${esc(f.body)}</textarea></label><div class="err" role="alert" data-form-error></div><button type="submit" class="btn pri">Lưu thay đổi</button> <button type="button" class="btn sm" data-act="feedback-cancel">Hủy</button></form>`;
+>>>>>>> fc8e87c (Last push before Close the Project)
 }
 /* ==========================================
    1. CÁC HÀM TIỆN ÍCH CƠ BẢN & DỮ LIỆU MẪU
@@ -138,7 +170,11 @@ const PRODS = [
   'PC Văn phòng Backline O1',
   'PC Văn phòng Backline O2'
 ];
+<<<<<<< HEAD
 const FTYPE = ['Góp ý', 'Khen ngợi', 'Báo lỗi / Khiếu nại', 'Câu hỏi'];
+=======
+const FTYPE = CrmDomain.feedbackTypes;
+>>>>>>> fc8e87c (Last push before Close the Project)
 
 // Dữ liệu khách hàng và khảo sát chỉ lấy từ API MySQL.
 const FB = {};
@@ -353,14 +389,22 @@ function customerEmpty(title, description, icon = 'survey') {
 }
 function customerWelcome() {
   const completed = Object.keys(DONE[me.email] || {}).length;
+<<<<<<< HEAD
   return `<section class="customer-welcome"><div><span class="eyebrow">BACKLINE / KHÔNG GIAN KHÁCH HÀNG</span><h2>Xin chào, ${esc(me.name)}.</h2><p>Mỗi chia sẻ của bạn giúp chúng tôi mang đến trải nghiệm tốt hơn.</p><span class="welcome-caption">${customerIcon('shield')} Đồng hành cùng bạn, từ lựa chọn đến trải nghiệm.</span></div><div class="welcome-art" aria-hidden="true"><div class="art-orbit"></div><span class="art-survey">${customerIcon('survey')}</span><span class="art-check">${customerIcon('check')}</span><span class="art-chat">${customerIcon('chat')}</span></div></section><section class="customer-metrics" aria-label="Tổng quan hoạt động"><article><span class="metric-icon">${customerIcon('survey')}</span><div><strong>${pending().length}</strong><span>Khảo sát đang chờ</span></div></article><article><span class="metric-icon blue">${customerIcon('check')}</span><div><strong>${completed}</strong><span>Khảo sát đã gửi</span></div></article><article><span class="metric-icon amber">${customerIcon('chat')}</span><div><strong>${(FB[me.email] || []).length}</strong><span>Phản hồi đã gửi</span></div></article></section>`;
+=======
+  return `<section class="customer-welcome"><div><span class="eyebrow">STARK INC / KHÔNG GIAN KHÁCH HÀNG</span><h2>Xin chào, ${esc(me.name)}.</h2><p>Mỗi chia sẻ của bạn giúp chúng tôi mang đến trải nghiệm tốt hơn.</p><span class="welcome-caption">${customerIcon('shield')} Đồng hành cùng bạn, từ lựa chọn đến trải nghiệm.</span></div><div class="welcome-art" aria-hidden="true"><div class="art-orbit"></div><span class="art-survey">${customerIcon('survey')}</span><span class="art-check">${customerIcon('check')}</span><span class="art-chat">${customerIcon('chat')}</span></div></section><section class="customer-metrics" aria-label="Tổng quan hoạt động"><article><span class="metric-icon">${customerIcon('survey')}</span><div><strong>${pending().length}</strong><span>Khảo sát đang chờ</span></div></article><article><span class="metric-icon blue">${customerIcon('check')}</span><div><strong>${completed}</strong><span>Khảo sát đã gửi</span></div></article><article><span class="metric-icon amber">${customerIcon('chat')}</span><div><strong>${(FB[me.email] || []).length}</strong><span>Phản hồi đã gửi</span></div></article></section>`;
+>>>>>>> fc8e87c (Last push before Close the Project)
 }
 
 // Giao diện Đăng nhập / Đăng ký
 function auth() {
   const L = authTab === 'login';
   return (
+<<<<<<< HEAD
     `<div class="auth-layout"><aside class="auth-story"><span class="eyebrow">BACKLINE PC & LAPTOP</span><h2>Trải nghiệm tốt hơn.<br>Bắt đầu từ kết nối.</h2><p>Một không gian để chia sẻ nhu cầu, gửi góp ý và đồng hành cùng Backline.</p><div class="auth-visual" aria-hidden="true"><div class="visual-screen"><span class="visual-dot"></span><span class="visual-line"></span><div class="visual-bars"><i></i><i></i><i></i><i></i><i></i></div><span class="visual-caption">YOUR EXPERIENCE MATTERS</span></div><div class="visual-base"></div><span class="visual-bubble">${customerIcon('check')} Lắng nghe để tốt hơn</span></div><div class="auth-benefits"><span>${customerIcon('survey')} Tham gia khảo sát</span><span>${customerIcon('chat')} Kết nối & phản hồi</span></div></aside><section class="card auth"><div class="tabs"><button class="${L ? 'on' : ''}" data-act="atab" data-v="login">Đăng nhập</button><button class="${L ? '' : 'on'}" data-act="atab" data-v="reg">Đăng ký</button></div><span class="eyebrow">TÀI KHOẢN KHÁCH HÀNG</span><h1>${L ? 'Chào mừng bạn quay lại' : 'Tạo tài khoản Backline'}</h1><p class="auth-subtitle">${L ? 'Đăng nhập để tiếp tục hành trình của bạn.' : 'Kết nối với cửa hàng và chia sẻ điều bạn quan tâm.'}</p>` +
+=======
+    `<div class="auth-layout"><aside class="auth-story"><span class="eyebrow">STARK INC · PC & LAPTOP</span><h2>Trải nghiệm tốt hơn.<br>Bắt đầu từ kết nối.</h2><p>Một không gian để chia sẻ nhu cầu, gửi góp ý và đồng hành cùng Stark INC.</p><div class="auth-visual" aria-hidden="true"><div class="visual-screen"><span class="visual-dot"></span><span class="visual-line"></span><div class="visual-bars"><i></i><i></i><i></i><i></i><i></i></div><span class="visual-caption">YOUR EXPERIENCE MATTERS</span></div><div class="visual-base"></div><span class="visual-bubble">${customerIcon('check')} Lắng nghe để tốt hơn</span></div><div class="auth-benefits"><span>${customerIcon('survey')} Tham gia khảo sát</span><span>${customerIcon('chat')} Kết nối & phản hồi</span></div></aside><section class="card auth"><div class="tabs"><button class="${L ? 'on' : ''}" data-act="atab" data-v="login">Đăng nhập</button><button class="${L ? '' : 'on'}" data-act="atab" data-v="reg">Đăng ký</button></div><span class="eyebrow">TÀI KHOẢN KHÁCH HÀNG</span><h1>${L ? 'Chào mừng bạn quay lại' : 'Tạo tài khoản Stark INC'}</h1><p class="auth-subtitle">${L ? 'Đăng nhập để tiếp tục hành trình của bạn.' : 'Kết nối với cửa hàng và chia sẻ điều bạn quan tâm.'}</p>` +
+>>>>>>> fc8e87c (Last push before Close the Project)
     (L
       ? `<form id="login" novalidate><label>Email<input name="email" type="email" autocomplete="username" placeholder="ten@email.com"></label><label>Mật khẩu${customerPassword('pass', 'current-password')}</label><label class="remember-login"><input name="remember" type="checkbox"> Ghi nhớ đăng nhập trong 7 ngày</label><div class="err" id="err" role="alert"></div><button class="btn pri full">Đăng nhập</button><p class="mu" style="margin:12px 0 0">Dùng thử: khach@demo.vn / 123456</p></form>`
       : `<form id="reg" novalidate><label>Họ và tên<input name="name" autocomplete="name"></label><div class="grid"><label>Email<input name="email" type="email" autocomplete="email"></label><label>Số điện thoại<input name="phone" type="tel" autocomplete="tel" placeholder="0901234567"></label></div><div class="grid"><label>Ngày sinh<input name="birthDate" type="text" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/yyyy" maxlength="10" required aria-describedby="birthDateHint"><small id="birthDateHint">Ví dụ: 21/10/1998</small></label><label>Giới tính<select name="gender" required><option value="">Chọn giới tính</option><option>Nam</option><option>Nữ</option><option>Khác</option></select></label></div><div class="grid"><label>Mật khẩu${customerPassword('pass', 'new-password', 'Ít nhất 6 ký tự')}</label><label>Nhập lại mật khẩu${customerPassword('pass2', 'new-password')}</label></div><div class="err" id="err" role="alert"></div><button class="btn pri full">Tạo tài khoản</button></form>`) +
@@ -468,6 +512,7 @@ function svForm(s) {
 }
 
 // Giao diện Phản hồi sản phẩm
+<<<<<<< HEAD
 function fbView() {
   const L = FB[me.email] || [];
   return (
@@ -476,6 +521,40 @@ function fbView() {
       ? L.map(
           (f) =>
             `<article class="card feedback-item"><div class="row"><div><b>${esc(f.title || f.type)}</b><div class="mu">${esc(f.prod)} · ${esc(f.type)} · ${f.date}</div></div><span class="b ${f.reply ? 'ok' : 'in'}">${f.reply ? 'Đã giải quyết' : 'Tiếp nhận'}</span></div><div style="margin:6px 0">${ro(f.rate)}</div><div>${esc(f.body)}</div>${f.reply ? `<div class="reply"><b>Cửa hàng trả lời:</b> ${esc(f.reply)}</div>` : ''}<div class="row"><button class="btn sm" data-act="feedback-edit" data-v="${esc(f.id)}">Chỉnh sửa</button><button class="btn sm" data-act="feedback-delete" data-v="${esc(f.id)}">Xóa phản hồi</button></div>${feedbackEditing === f.id ? feedbackEditForm(f) : ''}</article>`
+=======
+async function loadCustomerFeedback() {
+  const owner = me;
+  const { feedback } = await api('/api/feedback');
+  if (me !== owner || !owner) return;
+  FB[owner.email] = feedback;
+  if (tab === 'fb') render();
+}
+
+document.addEventListener('change', (event) => {
+  if (!event.target.matches('#fb [name="type"], #fbEdit [name="type"]')) return;
+  event.target.form.querySelector('[data-feedback-rating]').hidden =
+    event.target.value !== CrmDomain.qualityFeedback;
+});
+
+function feedbackConversation(feedback) {
+  const messages = feedback.messages || [];
+  if (!messages.length) return '';
+  const history = messages.map((message) => `<div class="reply feedback-message"><b>${message.sender === 'MANAGER' ? 'Quản lý' : 'Bạn'}</b><small>${esc(new Date(message.created_at).toLocaleString('vi-VN'))}</small><div class="feedback-text">${esc(message.body)}</div></div>`).join('');
+  const composer = feedbackReplying === feedback.id
+    ? `<form id="fbMessage" class="feedback-composer"><input type="hidden" name="feedbackId" value="${esc(feedback.id)}"><input type="hidden" name="revision" value="${esc(feedback.revision)}"><label>Trả lời Quản lý<textarea name="reply" maxlength="5000" required></textarea></label><div class="err" role="alert" data-form-error></div><button type="submit" class="btn pri sm">Gửi trả lời</button> <button type="button" class="btn sm" data-act="feedback-reply-cancel">Hủy</button></form>`
+    : `<button type="button" class="btn sm" data-act="feedback-reply" data-v="${esc(feedback.id)}">Trả lời Quản lý</button>`;
+  return `<section class="feedback-thread" aria-label="Lịch sử trao đổi">${history}${composer}</section>`;
+}
+
+function fbView() {
+  const L = FB[me.email] || [];
+  return (
+    `<div class="feedback-layout"><form id="fb" class="card feedback-form" novalidate><span class="eyebrow">KẾT NỐI VỚI STARK INC</span><h1>Gửi phản hồi về sản phẩm</h1><p class="mu">Bạn cần tư vấn hoặc hỗ trợ? Gửi phản hồi tại đây và theo dõi câu trả lời của Stark INC bên cạnh.</p><div class="grid">${productPicker('feedback-new-product')}<label>Loại phản hồi<select name="type">${FTYPE.map((p) => `<option>${p}</option>`).join('')}</select></label></div><label data-feedback-rating>Mức độ hài lòng${stars('fbRate', 0)}</label><label>Tiêu đề<input name="title" maxlength="80" placeholder="Tóm tắt ngắn gọn"></label><label>Nội dung<textarea name="body" maxlength="5000" placeholder="Bạn thấy sản phẩm thế nào? Có vấn đề gì cần hỗ trợ không?"></textarea></label><div class="err" id="err" role="alert"></div><button type="submit" class="btn pri">Gửi phản hồi</button></form><section class="feedback-history"><div class="section-heading"><h2>Phản hồi đã gửi (${L.length})</h2></div>` +
+    (L.length
+      ? L.map(
+          (f) =>
+            `<article class="card feedback-item"><div class="row"><div><b>${esc(f.title || f.type)}</b><div class="mu">${esc(CrmDomain.productLabel(f.prod))} · ${esc(f.type)} · ${f.date}</div></div><span class="b ${f.status === 'RESOLVED' ? 'ok' : 'in'}">${f.status === 'RESOLVED' ? 'Đã giải quyết' : 'Tiếp nhận'}</span></div>${f.type === CrmDomain.qualityFeedback && f.rate ? `<div class="feedback-stars">${ro(f.rate)}</div>` : ''}<div class="feedback-text">${esc(f.body)}</div>${feedbackConversation(f)}<div class="row"><button class="btn sm" data-act="feedback-edit" data-v="${esc(f.id)}">Chỉnh sửa</button><button class="btn sm" data-act="feedback-delete" data-v="${esc(f.id)}">Xóa phản hồi</button></div>${feedbackEditing === f.id ? feedbackEditForm(f) : ''}</article>`
+>>>>>>> fc8e87c (Last push before Close the Project)
         ).join('')
       : customerEmpty(
           'Bạn chưa gửi phản hồi nào.',
@@ -629,12 +708,33 @@ const H = {
     FB[me.email] = data.feedback;
     feedbackEditing = null;
     render();
+<<<<<<< HEAD
     toast('Đã cập nhật; câu trả lời cũ được xóa.');
   },
   async fb(v) {
     const r = +$('#fbRate').dataset.val;
     if (!v.prod) return setErr('Vui lòng chọn sản phẩm trong danh sách gợi ý.');
     if (!r) return setErr('Vui lòng chọn số sao đánh giá.');
+=======
+    toast('Đã cập nhật phản hồi và giữ lịch sử trao đổi.');
+  },
+  async fbMessage(v) {
+    const owner = me;
+    await api('/api/feedback/' + encodeURIComponent(v.feedbackId) + '/messages', {
+      method: 'POST',
+      body: JSON.stringify({ reply: v.reply, revision: Number(v.revision) })
+    });
+    if (me !== owner) return;
+    feedbackReplying = null;
+    await loadCustomerFeedback();
+    toast('Đã gửi trả lời. Phản hồi trở về Tiếp nhận.');
+  },
+  async fb(v) {
+    const owner = me;
+    const r = v.type === CrmDomain.qualityFeedback ? +$('#fbRate').dataset.val : null;
+    if (!v.prod) return setErr('Vui lòng chọn sản phẩm trong danh sách gợi ý.');
+    if (v.type === CrmDomain.qualityFeedback && !r) return setErr('Vui lòng chọn số sao đánh giá.');
+>>>>>>> fc8e87c (Last push before Close the Project)
     if (v.body.trim().length < 1)
       return setErr('Nội dung phản hồi cần ít nhất 1 ký tự không phải khoảng trắng.');
     const result = await api('/api/feedback', {
@@ -647,6 +747,10 @@ const H = {
         body: v.body.trim()
       })
     });
+<<<<<<< HEAD
+=======
+    if (me !== owner) return;
+>>>>>>> fc8e87c (Last push before Close the Project)
     (FB[me.email] = FB[me.email] || []).unshift(result.feedback);
     render();
     toast('Đã gửi phản hồi. Cảm ơn bạn!');
@@ -693,7 +797,11 @@ document.addEventListener('submit', (e) => {
   if (!H[formId] || f.dataset.submitting === 'true') return;
   const errorBox = f.querySelector('[data-form-error]');
   if (errorBox) errorBox.textContent = '';
+<<<<<<< HEAD
   const button = formId === 'fbEdit' ? f.querySelector('[type="submit"]') : null;
+=======
+  const button = ['fb', 'fbEdit', 'fbMessage'].includes(formId) ? f.querySelector('[type="submit"]') : null;
+>>>>>>> fc8e87c (Last push before Close the Project)
   if (button) {
     button.disabled = true;
     f.dataset.submitting = 'true';
@@ -753,30 +861,58 @@ document.addEventListener('click', (e) => {
     $('#prof input[name="name"]')?.focus();
   } else if (a === 'tab') {
     clearSurveyReview();
+<<<<<<< HEAD
+=======
+    if (tab !== v) feedbackEditing = feedbackReplying = null;
+>>>>>>> fc8e87c (Last push before Close the Project)
     tab = v;
     open = null;
     if (v === 'survey')
       refreshData()
         .then(render)
         .catch((err) => toast(err.message));
+<<<<<<< HEAD
     else render();
   } else if (a === 'feedback-edit') {
+=======
+    else if (v === 'fb' && !feedbackEditing && !feedbackReplying) {
+      render();
+      loadCustomerFeedback().catch((error) => toast(error.message));
+    } else render();
+  } else if (a === 'feedback-reply' || a === 'feedback-reply-cancel') {
+    feedbackEditing = null;
+    feedbackReplying = a === 'feedback-reply' ? v : null;
+    render();
+    if (feedbackReplying) $('#fbMessage textarea')?.focus();
+  } else if (a === 'feedback-edit') {
+    feedbackReplying = null;
+>>>>>>> fc8e87c (Last push before Close the Project)
     feedbackEditing = v;
     render();
   } else if (a === 'feedback-cancel') {
     feedbackEditing = null;
     render();
   } else if (a === 'feedback-delete') {
+<<<<<<< HEAD
     if (!confirm('Xóa phản hồi và cả câu trả lời của Quản lý?')) return;
+=======
+    if (!confirm('Xóa phản hồi và toàn bộ lịch sử trao đổi?')) return;
+>>>>>>> fc8e87c (Last push before Close the Project)
     const owner = me?.id;
     api('/api/feedback/' + encodeURIComponent(v), { method: 'DELETE' })
       .then(() => api('/api/feedback'))
       .then((data) => {
         if (me?.id !== owner) return;
         FB[me.email] = data.feedback;
+<<<<<<< HEAD
         feedbackEditing = null;
         render();
         toast('Đã xóa phản hồi và câu trả lời.');
+=======
+        feedbackEditing = feedbackReplying = null;
+        render();
+        toast('Đã xóa phản hồi và lịch sử trao đổi.');
+>>>>>>> fc8e87c (Last push before Close the Project)
       })
       .catch((err) => toast(err.message));
   } else if (a === 'review-survey') {
@@ -815,6 +951,10 @@ document.addEventListener('click', (e) => {
         me = null;
         open = null;
         authTab = 'login';
+<<<<<<< HEAD
+=======
+        feedbackEditing = feedbackReplying = null;
+>>>>>>> fc8e87c (Last push before Close the Project)
         render();
         toast('Bạn đã đăng xuất');
       })

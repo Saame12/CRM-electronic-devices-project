@@ -1,6 +1,14 @@
+<<<<<<< HEAD
 # Hướng dẫn setup database và chạy Backline CRM
 
 Với database đang có dữ liệu, sao lưu bằng `npm run db:backup`, kiểm chứng bản sao lưu rồi chạy `npm run db:migrate` và khởi động lại server. Migration chỉ thêm bảng sở thích/danh mục, không nạp lại demo hoặc suy diễn sở thích cho khách cũ. Cài mới vẫn dùng quy trình setup bên dưới.
+=======
+# Hướng dẫn setup database và chạy Stark INC
+
+Tên hiển thị của hệ thống là Stark INC. Tên database, tài khoản demo và mã danh mục đã cài vẫn dùng định danh hiện có để tương thích với dữ liệu cũ.
+
+Với database đang có dữ liệu, sao lưu bằng `npm run db:backup`, kiểm chứng bản sao lưu rồi chạy `npm run db:migrate` và khởi động lại server. Migration gộp **Góp ý** và **Khen ngợi** vào **Đánh giá Chất lượng**, chuyển **Báo lỗi / Khiếu nại** thành **Khiếu nại / Báo lỗi** và đưa câu trả lời cũ vào lịch sử trao đổi. Chỉ **Đánh giá Chất lượng** lưu điểm sao. Cài mới dùng quy trình setup bên dưới.
+>>>>>>> fc8e87c (Last push before Close the Project)
 
 ## Cài nhanh từ repo chính — khuyến nghị cho người tải mới
 

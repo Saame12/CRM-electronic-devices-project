@@ -303,6 +303,7 @@ button:disabled {
   text-decoration: none;
   white-space: nowrap;
 }
+<<<<<<< HEAD
 .brand > span:last-child {
   font-size: 12px;
   padding-left: 10px;
@@ -310,6 +311,8 @@ button:disabled {
   color: var(--muted);
   letter-spacing: 1.4px;
 }
+=======
+>>>>>>> fc8e87c (Last push before Close the Project)
 .brand-monogram,
 .workspace-mark {
   display: grid;
@@ -919,9 +922,12 @@ textarea {
     font-size: 18px;
     gap: 7px;
   }
+<<<<<<< HEAD
   .brand > span:last-child {
     display: none;
   }
+=======
+>>>>>>> fc8e87c (Last push before Close the Project)
   .brand-monogram {
     width: 29px;
     height: 29px;

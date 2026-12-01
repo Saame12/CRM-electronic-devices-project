@@ -130,6 +130,10 @@ const canUseStaffAction = (action) =>
       'toggle-account-create',
       'reload-accounts',
       'clear-account-filters',
+<<<<<<< HEAD
+=======
+      'change-role',
+>>>>>>> fc8e87c (Last push before Close the Project)
       'delete-account',
       'adminAccountForm',
       'accountFilters'
@@ -240,6 +244,32 @@ Object.assign(staffActions, {
     accountFilters = { q: '', role: '', status: '' };
     render();
   },
+<<<<<<< HEAD
+=======
+  async 'change-role'(button) {
+    const account = accounts.find((entry) => entry.id === button.dataset.id);
+    if (!['ADMIN', 'MANAGER'].includes(account?.role)) return;
+    const role = account.role === 'ADMIN' ? 'MANAGER' : 'ADMIN';
+    const label = role === 'ADMIN' ? 'Admin' : 'Quản lý';
+    if (
+      !confirm(
+        `Chuyển ${account.name || account.email} sang vai trò ${label}? Tài khoản sẽ cần đăng nhập lại.`
+      )
+    )
+      return;
+    const data = await api('/api/admin/accounts/' + staffId(button) + '/role', {
+      method: 'PATCH',
+      body: JSON.stringify({ role })
+    });
+    if (account.id === me.id) {
+      resetStaffSession();
+      globalThis.location.replace('manager.html');
+      return;
+    }
+    toast(data.message);
+    await loadAccounts();
+  },
+>>>>>>> fc8e87c (Last push before Close the Project)
   async 'delete-account'(button) {
     if (!confirm('Xóa tài khoản này?')) return;
     await api('/api/admin/accounts/' + staffId(button), { method: 'DELETE' });
@@ -302,11 +332,20 @@ Object.assign(staffActions, {
   },
   async 'save-feedback'(button) {
     const id = button.dataset.id;
+<<<<<<< HEAD
     await api('/api/admin/feedback/' + staffId(button), {
       method: 'PATCH',
       body: JSON.stringify({
         revision: feedback.find((f) => f.id === id)?.revision,
         editReply: editingFeedbackId === id,
+=======
+    const item = feedback.find((entry) => entry.id === id);
+    await api('/api/admin/feedback/' + staffId(button), {
+      method: 'PATCH',
+      body: JSON.stringify({
+        revision: item?.revision,
+        editReply: editingFeedbackId === id && item?.status === 'RESOLVED',
+>>>>>>> fc8e87c (Last push before Close the Project)
         reply: $('#reply-' + id).value
       })
     });

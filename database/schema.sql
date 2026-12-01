@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 -- Backline CRM - MySQL 8.0+
+=======
+-- Stark INC - MySQL 8.0+
+>>>>>>> fc8e87c (Last push before Close the Project)
 -- Run this script once from MySQL Workbench after creating the connection.
 
 CREATE DATABASE IF NOT EXISTS backline_crm
@@ -37,8 +41,13 @@ CREATE TABLE IF NOT EXISTS feedback (
   id CHAR(36) PRIMARY KEY,
   customer_id CHAR(36) NOT NULL,
   product_id CHAR(36) NOT NULL,
+<<<<<<< HEAD
   feedback_type ENUM('Góp ý', 'Khen ngợi', 'Báo lỗi / Khiếu nại', 'Câu hỏi') NOT NULL,
   rating TINYINT NOT NULL,
+=======
+  feedback_type VARCHAR(40) NOT NULL,
+  rating TINYINT NULL,
+>>>>>>> fc8e87c (Last push before Close the Project)
   title VARCHAR(80) NOT NULL DEFAULT '',
   body TEXT NOT NULL,
   status ENUM('NEW', 'RESOLVED') NOT NULL DEFAULT 'NEW',
@@ -58,6 +67,21 @@ CREATE TABLE IF NOT EXISTS feedback (
   INDEX idx_feedback_status (status)
 ) ENGINE=InnoDB;
 
+<<<<<<< HEAD
+=======
+CREATE TABLE IF NOT EXISTS feedback_messages (
+  feedback_id CHAR(36) NOT NULL,
+  position INT NOT NULL,
+  sender ENUM('CUSTOMER','MANAGER') NOT NULL,
+  actor_id CHAR(36) NULL,
+  body TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (feedback_id, position),
+  FOREIGN KEY (feedback_id) REFERENCES feedback(id) ON DELETE CASCADE,
+  FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+>>>>>>> fc8e87c (Last push before Close the Project)
 CREATE TABLE IF NOT EXISTS surveys (
   id CHAR(36) PRIMARY KEY,
   title VARCHAR(180) NOT NULL,

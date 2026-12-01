@@ -24,6 +24,11 @@ test('Feedback product suggestions match substrings, case, accents and multiple 
     'Lenovo LOQ 15IAX9'
   ]);
   assert.ok(vm.runInContext("matchingProducts('do hoa').includes('PC Đồ họa Backline D1')", c));
+<<<<<<< HEAD
+=======
+  assert.deepEqual(Array.from(vm.runInContext("matchingProducts('stark inc d1')", c)), ['PC Đồ họa Backline D1']);
+  assert.match(vm.runInContext("productPicker('test','PC Đồ họa Backline D1')", c), /type="search"[^>]*value="PC Đồ họa Stark INC D1"/);
+>>>>>>> fc8e87c (Last push before Close the Project)
   assert.equal(vm.runInContext("matchingProducts('khong-ton-tai').length", c), 0);
   const html = vm.runInContext("productPicker('test','Lenovo LOQ 15IAX9')", c);
   assert.ok(html.includes('role="combobox"'));

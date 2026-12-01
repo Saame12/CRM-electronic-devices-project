@@ -38,7 +38,11 @@ function reportPage() {
     surveys: 'Kết quả khảo sát'
   };
   const d = reportData;
+<<<<<<< HEAD
   return `<section class="reports" aria-busy="${reportLoading}"><header class="rpt-heading"><div><p class="rpt-eyebrow">BACKLINE / TRUNG TÂM BÁO CÁO</p><h1>Báo cáo & phân tích CRM</h1><p class="rpt-subtitle">Hiểu khách hàng · Theo dõi chất lượng phục vụ · Đánh giá kết quả khảo sát</p></div><div class="rpt-actions"><button class="btn" data-rpt="print" ${!d || reportLoading ? 'disabled' : ''}>In / Lưu PDF</button><button class="btn primary" data-rpt="export" ${!d || reportLoading ? 'disabled' : ''}>Xuất CSV</button></div></header>
+=======
+  return `<section class="reports" aria-busy="${reportLoading}"><header class="rpt-heading"><div><p class="rpt-eyebrow">STARK INC / TRUNG TÂM BÁO CÁO</p><h1>Báo cáo & phân tích CRM</h1><p class="rpt-subtitle">Hiểu khách hàng · Theo dõi chất lượng phục vụ · Đánh giá kết quả khảo sát</p></div><div class="rpt-actions"><button class="btn" data-rpt="print" ${!d || reportLoading ? 'disabled' : ''}>In / Lưu PDF</button><button class="btn primary" data-rpt="export" ${!d || reportLoading ? 'disabled' : ''}>Xuất CSV</button></div></header>
+>>>>>>> fc8e87c (Last push before Close the Project)
  <form id="reportFilters" class="rpt-filters"><label>Từ ngày<input type="date" name="from" value="${esc(reportFilter.from)}"></label><label>Đến ngày<input type="date" name="to" value="${esc(reportFilter.to)}"></label><button class="btn primary" ${reportLoading ? 'disabled' : ''}>Áp dụng</button><button type="button" class="btn" data-rpt="all" ${reportLoading ? 'disabled' : ''}>Toàn bộ thời gian</button><button type="button" class="btn" data-rpt="reload" ${reportLoading ? 'disabled' : ''}>Cập nhật</button><span class="rpt-update">${d ? 'Cập nhật ' + reportDate(d.generatedAt) : 'Dữ liệu trực tiếp từ hệ thống'}</span></form>
  <p class="rpt-scope"><b>Phạm vi:</b> ${reportFilter.from || 'Từ đầu'} → ${reportFilter.to || 'Hiện tại'}. Khách hàng lọc theo ngày tạo tài khoản; phản hồi theo ngày tiếp nhận; khảo sát theo ngày tạo. Trạng thái và hồ sơ là dữ liệu hiện tại. Kết quả của các khảo sát được chọn tính toàn bộ thời gian.</p>
  <nav class="rpt-tabs" aria-label="Nhóm báo cáo">${Object.entries(labels)
@@ -70,15 +74,26 @@ function reportTrend(d) {
 function feedbackReportContent(d) {
   const f = d.feedback;
   return `<div class="rpt-section-title"><div><h2>Chất lượng phản hồi & xử lý</h2><p>Phản hồi tiếp nhận trong kỳ; tình trạng xử lý tính đến thời điểm cập nhật.</p></div><span class="rpt-pill">Bao gồm phản hồi đã ẩn</span></div>
+<<<<<<< HEAD
  <div class="rpt-metrics">${reportMetric('Phản hồi tiếp nhận', reportNumber(f.total), `${reportNumber(f.respondents)} khách hàng đã gửi`)}${reportMetric('Điểm đánh giá TB', f.averageRating == null ? '—' : `${reportNumber(f.averageRating)} / 5`, `${reportNumber(f.rated)} phản hồi có điểm hợp lệ`)}${reportMetric('Đánh giá tích cực', reportPct(f.satisfactionRate), 'Số đánh giá 4–5 sao / số đánh giá hợp lệ', 'positive')}${reportMetric('Tỷ lệ đã giải quyết', reportPct(f.resolutionRate), `${reportNumber(f.resolved)} / ${reportNumber(f.total)} phản hồi`)}${reportMetric('Cần xử lý', reportNumber(f.pending), 'Chưa có câu trả lời của Quản lý', 'warning')}${reportMetric('Khiếu nại / báo lỗi', reportNumber(f.complaints), reportPct(f.complaintRate) + ' tổng phản hồi', 'warning')}</div>
+=======
+ <div class="rpt-metrics">${reportMetric('Phản hồi tiếp nhận', reportNumber(f.total), `${reportNumber(f.respondents)} khách hàng đã gửi`)}${reportMetric('Điểm đánh giá TB', f.averageRating == null ? '—' : `${reportNumber(f.averageRating)} / 5`, `${reportNumber(f.rated)} đánh giá chất lượng có điểm hợp lệ`)}${reportMetric('Đánh giá tích cực', reportPct(f.satisfactionRate), 'Số đánh giá 4–5 sao / số đánh giá hợp lệ', 'positive')}${reportMetric('Tỷ lệ đã giải quyết', reportPct(f.resolutionRate), `${reportNumber(f.resolved)} / ${reportNumber(f.total)} phản hồi`)}${reportMetric('Cần xử lý', reportNumber(f.pending), 'Đang chờ Quản lý trả lời', 'warning')}${reportMetric('Khiếu nại / báo lỗi', reportNumber(f.complaints), reportPct(f.complaintRate) + ' tổng phản hồi', 'warning')}</div>
+>>>>>>> fc8e87c (Last push before Close the Project)
  <div class="rpt-insight"><b>Ưu tiên vận hành</b><p>${f.total ? `Có ${reportNumber(f.pending)} phản hồi chưa xử lý xong. ${reportNumber(f.hidden)} phản hồi đã ẩn vẫn được giữ trong thống kê để lịch sử báo cáo không thay đổi khi ẩn hoặc khôi phục.` : 'Chưa có phản hồi trong phạm vi này. Không thể kết luận mức hài lòng khi chưa có đánh giá.'}</p></div>
  <div class="rpt-grid">${reportBars('Tiến độ xử lý', f.byStatus, 'Mẫu số: tổng phản hồi tiếp nhận trong kỳ, theo trạng thái hiện tại.')}${reportBars(
    'Phân bố đánh giá sao',
    f.byRating.map((x) => ({ ...x, label: x.label + ' sao' })),
+<<<<<<< HEAD
    'Mẫu số: phản hồi có điểm từ 1 đến 5. Điểm trung bình được tính trên từng đánh giá, không lấy trung bình của trung bình sản phẩm.'
  )}${reportBars('Cơ cấu loại phản hồi', f.byType, 'Mẫu số: tổng phản hồi trong phạm vi đã chọn.')}</div>
  <article class="card rpt-panel"><h2>Phân tích theo sản phẩm</h2><p class="rpt-note">Tỷ trọng = số phản hồi sản phẩm / tổng phản hồi. Khiếu nại nhiều chưa khẳng định tỷ lệ lỗi cao vì hệ thống chưa có số lượng bán ra.</p>${reportTable(
    ['Sản phẩm', 'Phản hồi', 'Tỷ trọng', 'Điểm TB / 5', 'Báo lỗi / khiếu nại', 'Cần xử lý'],
+=======
+   'Mẫu số: đánh giá chất lượng có điểm từ 1 đến 5. Điểm trung bình được tính trên từng đánh giá, không lấy trung bình của trung bình sản phẩm.'
+ )}${reportBars('Cơ cấu loại phản hồi', f.byType, 'Mẫu số: tổng phản hồi trong phạm vi đã chọn.')}</div>
+ <article class="card rpt-panel"><h2>Phân tích theo sản phẩm</h2><p class="rpt-note">Tỷ trọng = số phản hồi sản phẩm / tổng phản hồi. Khiếu nại nhiều chưa khẳng định tỷ lệ lỗi cao vì hệ thống chưa có số lượng bán ra.</p>${reportTable(
+   ['Sản phẩm', 'Phản hồi', 'Tỷ trọng', 'Điểm TB / 5', 'Khiếu nại / Báo lỗi', 'Cần xử lý'],
+>>>>>>> fc8e87c (Last push before Close the Project)
    f.byProduct.map(
      (p) =>
        `<tr><td><b>${esc(p.name)}</b></td><td>${reportNumber(p.total)}</td><td>${reportPct(p.share)}</td><td>${reportNumber(p.averageRating)}</td><td>${reportNumber(p.complaints)}</td><td>${p.pending ? `<span class="rpt-count-warn">${reportNumber(p.pending)}</span>` : '0'}</td></tr>`

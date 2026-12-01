@@ -43,12 +43,22 @@ test('Both staff portals load the shared focus theme after other styles and it i
 
 test('Core text, active navigation, buttons and status labels meet 4.5:1 contrast', () => {
   const pairs = [
+<<<<<<< HEAD
     ['#23343b', '#fbfcfa'],
     ['#52646a', '#eef2ef'],
     ['#52646a', '#fbfcfa'],
     ['#3d535b', '#e4ebe6'],
     ['#294e68', '#dce7ed'],
     ['#ffffff', '#365d78'],
+=======
+    ['#23343b', '#ffffff'],
+    ['#52646a', '#f1f5f4'],
+    ['#52646a', '#ffffff'],
+    ['#3d535b', '#e4ebe6'],
+    ['#ffffff', '#2b5059'],
+    ['#d4e5e5', '#173441'],
+    ['#ffffff', '#176257'],
+>>>>>>> fc8e87c (Last push before Close the Project)
     ['#825315', '#fff0d6'],
     ['#34577b', '#e5edf8'],
     ['#286044', '#e6f0e7'],

@@ -92,15 +92,30 @@ function buildOverview(customers, feedback, surveys, now = new Date()) {
     total: missingInterest,
     percentage: percent(missingInterest, customers.length)
   });
+<<<<<<< HEAD
   const ratings = feedback
     .map((x) => Number(x.rating))
     .filter((x) => Number.isInteger(x) && x >= 1 && x <= 5);
+=======
+  const qualityRatings = (items) =>
+    items
+      .filter((item) => Domain.feedbackType(item.feedback_type) === Domain.qualityFeedback)
+      .map((item) => Number(item.rating))
+      .filter((rating) => Number.isInteger(rating) && rating >= 1 && rating <= 5);
+  const isComplaint = (item) =>
+    Domain.feedbackType(item.feedback_type) === Domain.complaintFeedback;
+  const ratings = qualityRatings(feedback);
+>>>>>>> fc8e87c (Last push before Close the Project)
   const f = {
     total: feedback.length,
     respondents: new Set(feedback.map((x) => x.customer_id)).size,
     resolved: feedback.filter((x) => x.status === 'RESOLVED').length,
     hidden: feedback.filter((x) => Boolean(x.is_hidden)).length,
+<<<<<<< HEAD
     complaints: feedback.filter((x) => x.feedback_type === 'Báo lỗi / Khiếu nại').length,
+=======
+    complaints: feedback.filter(isComplaint).length,
+>>>>>>> fc8e87c (Last push before Close the Project)
     averageRating: average(ratings),
     rated: ratings.length
   };
@@ -109,7 +124,15 @@ function buildOverview(customers, feedback, surveys, now = new Date()) {
   f.satisfactionRate = percent(ratings.filter((x) => x >= 4).length, ratings.length);
   f.complaintRate = percent(f.complaints, f.total);
   f.byStatus = distribution(feedback, (x) => x.status, ['NEW', 'RESOLVED']);
+<<<<<<< HEAD
   f.byType = distribution(feedback, (x) => x.feedback_type);
+=======
+  f.byType = distribution(
+    feedback,
+    (x) => Domain.feedbackType(x.feedback_type),
+    Domain.feedbackTypes
+  );
+>>>>>>> fc8e87c (Last push before Close the Project)
   f.byRating = distribution(ratings, (x) => String(x), ['5', '4', '3', '2', '1']);
   const productGroups = new Map();
   for (const item of feedback) {
@@ -119,11 +142,19 @@ function buildOverview(customers, feedback, surveys, now = new Date()) {
   f.byProduct = [...productGroups]
     .map(([id, items]) => ({
       id,
+<<<<<<< HEAD
       name: items[0].product_name,
       total: items.length,
       share: percent(items.length, f.total),
       averageRating: average(items.map((x) => Number(x.rating)).filter((x) => x >= 1 && x <= 5)),
       complaints: items.filter((x) => x.feedback_type === 'Báo lỗi / Khiếu nại').length,
+=======
+      name: Domain.productLabel(items[0].product_name),
+      total: items.length,
+      share: percent(items.length, f.total),
+      averageRating: average(qualityRatings(items)),
+      complaints: items.filter(isComplaint).length,
+>>>>>>> fc8e87c (Last push before Close the Project)
       pending: items.filter((x) => x.status !== 'RESOLVED').length
     }))
     .sort((a, b) => b.total - a.total);

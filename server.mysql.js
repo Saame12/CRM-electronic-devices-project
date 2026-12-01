@@ -25,7 +25,10 @@ const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const secret = process.env.JWT_SECRET;
 const products = require('./database/catalog');
+<<<<<<< HEAD
 const feedbackTypes = ['Góp ý', 'Khen ngợi', 'Báo lỗi / Khiếu nại', 'Câu hỏi'];
+=======
+>>>>>>> fc8e87c (Last push before Close the Project)
 const needs = Domain.needs;
 if (!secret) throw new Error('JWT_SECRET chưa được cấu hình trong .env');
 
@@ -58,7 +61,14 @@ app.use(
 const publicUser = (u) => ({
   id: u.id,
   email: u.email,
+<<<<<<< HEAD
   name: u.full_name,
+=======
+  name:
+    u.email === 'admin@backline.vn' && u.full_name === 'Quản lý Backline'
+      ? 'Quản trị viên Stark INC'
+      : u.full_name,
+>>>>>>> fc8e87c (Last push before Close the Project)
   phone: u.phone,
   addr: u.address,
   birthDate: BirthDate.fromDatabase(u.birth_date),
@@ -74,7 +84,11 @@ const tokenFor = (u, expiresIn = '8h') =>
   jwt.sign({ sub: u.id, role: u.role, ver: Number(u.auth_version || 0) }, secret, { expiresIn });
 
 // LOGIC: Mỗi API được bảo vệ đều kiểm tra chữ ký token, trạng thái ACTIVE và auth_version trong DB.
+<<<<<<< HEAD
 // Token cũ mất hiệu lực sau đổi mật khẩu; không tin vai trò do giao diện tự gửi lên.
+=======
+// Token cũ mất hiệu lực sau khi đổi mật khẩu hoặc vai trò.
+>>>>>>> fc8e87c (Last push before Close the Project)
 const auth = wrap(async (req, res, next) => {
   const token =
     (req.headers.authorization || '').replace(/^Bearer\s+/i, '') ||
@@ -89,8 +103,18 @@ const auth = wrap(async (req, res, next) => {
       return res.status(401).json({
         error: 'Vai trò tài khoản đã thay đổi. Vui lòng đăng nhập lại tại trang phù hợp.'
       });
+<<<<<<< HEAD
     if (Number(payload.ver || 0) !== Number(rows[0].auth_version || 0))
       return res.status(401).json({ error: 'Mật khẩu đã thay đổi. Vui lòng đăng nhập lại.' });
+=======
+    if (payload.role !== rows[0].role)
+      return res.status(401).json({
+        code: 'ROLE_CHANGED',
+        error: 'Vai trò tài khoản đã thay đổi. Vui lòng đăng nhập lại tại trang phù hợp.'
+      });
+    if (Number(payload.ver || 0) !== Number(rows[0].auth_version || 0))
+      return res.status(401).json({ error: 'Phiên đăng nhập đã hết hiệu lực. Vui lòng đăng nhập lại.' });
+>>>>>>> fc8e87c (Last push before Close the Project)
     if (
       rows[0].role === 'CUSTOMER' &&
       !rows[0].need_confirmed &&
@@ -147,7 +171,11 @@ async function seed() {
         'admin@backline.vn',
         await bcrypt.hash('Admin@123', 12),
         'ADMIN',
+<<<<<<< HEAD
         'Quản lý Backline',
+=======
+        'Quản trị viên Stark INC',
+>>>>>>> fc8e87c (Last push before Close the Project)
         '0900000000'
       ]
     );
@@ -389,10 +417,52 @@ app.post(
     res.status(201).json({ message: 'Đã tạo tài khoản.' });
   })
 );
+<<<<<<< HEAD
 // LOGIC: Không đổi vai trò tài khoản đã có; API cố ý trả 405. Vai trò chỉ chọn khi tạo mới.
 app.patch('/api/admin/accounts/:id/role', auth, admin, (_req, res) =>
   res.status(405).json({
     error: 'Không hỗ trợ đổi vai trò tài khoản hiện có. Vai trò chỉ được chọn khi thêm tài khoản.'
+=======
+// Lock the same Admin rows for both role changes and account deletion.
+async function lockAccountAdministration(connection, actorId, targetId) {
+  const [rows] = await connection.execute(
+    "SELECT id,role,account_status FROM users WHERE role='ADMIN' OR id=? ORDER BY id FOR UPDATE",
+    [targetId]
+  );
+  const activeAdmins = rows.filter((row) => row.role === 'ADMIN' && row.account_status === 'ACTIVE');
+  if (!activeAdmins.some((row) => row.id === actorId))
+    V.fail('Chức năng chỉ dành cho Admin đang hoạt động.', 403);
+  const target = rows.find((row) => row.id === targetId);
+  if (!target) V.fail('Không tìm thấy tài khoản.', 404);
+  return { target, activeAdmins };
+}
+
+function keepActiveAdmin(target, activeAdmins) {
+  if (activeAdmins.length === 1 && activeAdmins[0].id === target.id)
+    V.fail('Hệ thống cần còn ít nhất một Admin đang hoạt động.', 409);
+}
+
+app.patch(
+  '/api/admin/accounts/:id/role',
+  auth,
+  admin,
+  wrap(async (req, res) => {
+    const role = req.body?.role;
+    if (!['ADMIN', 'MANAGER'].includes(role)) V.fail('Chỉ có thể chọn vai trò Admin hoặc Quản lý.');
+    await Surveys.transaction(db, async (connection) => {
+      const { target, activeAdmins } = await lockAccountAdministration(
+        connection, req.user.id, req.params.id
+      );
+      if (target.role === 'CUSTOMER') V.fail('Vai trò Khách hàng được giữ cố định.', 409);
+      if (target.role === role) return;
+      if (role === 'MANAGER') keepActiveAdmin(target, activeAdmins);
+      await connection.execute('UPDATE users SET role=?, auth_version=auth_version+1 WHERE id=?', [
+        role,
+        target.id
+      ]);
+    });
+    res.json({ message: 'Đã lưu vai trò tài khoản.' });
+>>>>>>> fc8e87c (Last push before Close the Project)
   })
 );
 // LOGIC XÓA THẬT: Chặn tự xóa, xóa Admin cuối cùng, khách có lịch sử và người đã tạo/xử lý dữ liệu.
@@ -404,6 +474,7 @@ app.delete(
   wrap(async (req, res) => {
     if (req.params.id === req.user.id)
       return res.status(400).json({ error: 'Không thể xóa chính tài khoản đang đăng nhập.' });
+<<<<<<< HEAD
     const [[target]] = await db.execute('SELECT role FROM users WHERE id=?', [req.params.id]);
     if (!target) return res.status(404).json({ error: 'Không tìm thấy tài khoản.' });
     if (target.role === 'ADMIN') {
@@ -412,11 +483,29 @@ app.delete(
         return res.status(409).json({ error: 'Hệ thống cần còn ít nhất một Admin.' });
     }
     if (target.role === 'CUSTOMER') {
+=======
+    const isCustomer = await Surveys.transaction(db, async (connection) => {
+      const { target, activeAdmins } = await lockAccountAdministration(
+        connection, req.user.id, req.params.id
+      );
+      if (target.role === 'CUSTOMER') return true;
+      keepActiveAdmin(target, activeAdmins);
+      const [[owned]] = await connection.execute(
+        'SELECT (SELECT COUNT(*) FROM surveys WHERE created_by=?) + (SELECT COUNT(*) FROM feedback WHERE replied_by=?) total',
+        [target.id, target.id]
+      );
+      if (owned.total) V.fail('Không thể xóa tài khoản đã tạo khảo sát hoặc xử lý phản hồi.', 409);
+      await connection.execute('DELETE FROM users WHERE id=?', [target.id]);
+      return false;
+    });
+    if (isCustomer) {
+>>>>>>> fc8e87c (Last push before Close the Project)
       await Retention.erase(db, req.params.id, { requireLocked: false });
       return res.json({
         message: 'Đã xóa thông tin liên hệ và đăng nhập của khách; giữ hồ sơ và dữ liệu nghiệp vụ.'
       });
     }
+<<<<<<< HEAD
     const [[owned]] = await db.execute(
       'SELECT (SELECT COUNT(*) FROM surveys WHERE created_by=?) + (SELECT COUNT(*) FROM feedback WHERE replied_by=?) total',
       [req.params.id, req.params.id]
@@ -427,6 +516,8 @@ app.delete(
         .json({ error: 'Không thể xóa tài khoản đã tạo khảo sát hoặc xử lý phản hồi.' });
     const [r] = await db.execute('DELETE FROM users WHERE id=?', [req.params.id]);
     if (!r.affectedRows) return res.status(404).json({ error: 'Không tìm thấy tài khoản.' });
+=======
+>>>>>>> fc8e87c (Last push before Close the Project)
     res.json({ message: 'Đã xóa tài khoản.' });
   })
 );
@@ -487,6 +578,10 @@ app.get(
       'SELECT f.*,p.name product_name FROM feedback f JOIN products p ON p.id=f.product_id WHERE f.customer_id=? ORDER BY f.created_at DESC',
       [req.user.id]
     );
+<<<<<<< HEAD
+=======
+    await FeedbackService.attachThreads(db, rows);
+>>>>>>> fc8e87c (Last push before Close the Project)
     res.json({
       feedback: rows.map((f) => ({
         id: f.id,
@@ -498,7 +593,12 @@ app.get(
         date: dateVN(f.created_at),
         revision: f.revision,
         status: f.status,
+<<<<<<< HEAD
         reply: f.reply_content || ''
+=======
+        reply: f.reply_content || '',
+        messages: f.messages
+>>>>>>> fc8e87c (Last push before Close the Project)
       }))
     });
   })
@@ -510,6 +610,7 @@ app.post(
   auth,
   wrap(async (req, res) => {
     if (req.user.role !== 'CUSTOMER') V.fail('Chỉ dành cho khách hàng.', 403);
+<<<<<<< HEAD
     FeedbackService.value(req.body);
     const { prod, type, rate } = req.body,
       title = String(req.body.title || '')
@@ -527,6 +628,14 @@ app.post(
         .status(400)
         .json({ error: 'Nội dung phản hồi cần ít nhất 1 ký tự không phải khoảng trắng.' });
     const [[product]] = await db.execute('SELECT id FROM products WHERE name=?', [prod]);
+=======
+    const { title, text: body, rate } = FeedbackService.value(req.body);
+    const { prod, type } = req.body;
+    if (!products.includes(prod))
+      return res.status(400).json({ error: 'Vui lòng chọn sản phẩm hợp lệ.' });
+    const [[product]] = await db.execute('SELECT id FROM products WHERE name=?', [prod]);
+    if (!product) V.fail('Không tìm thấy sản phẩm hợp lệ.');
+>>>>>>> fc8e87c (Last push before Close the Project)
     const id = uid();
     await db.execute(
       'INSERT INTO feedback (id,customer_id,product_id,feedback_type,rating,title,body) VALUES (?,?,?,?,?,?,?)',
@@ -542,6 +651,10 @@ app.post(
         body,
         date: dateVN(new Date()),
         reply: '',
+<<<<<<< HEAD
+=======
+        messages: [],
+>>>>>>> fc8e87c (Last push before Close the Project)
         revision: 0,
         status: 'NEW'
       }
@@ -721,6 +834,12 @@ app.get(
       from = String(req.query.from || ''),
       to = String(req.query.to || ''),
       hidden = String(req.query.hidden || 'false') === 'true';
+<<<<<<< HEAD
+=======
+    const activityDate = `GREATEST(f.created_at, COALESCE(f.replied_at, f.created_at),
+      COALESCE((SELECT m.created_at FROM feedback_messages m WHERE m.feedback_id=f.id
+        ORDER BY m.position DESC LIMIT 1), f.created_at))`;
+>>>>>>> fc8e87c (Last push before Close the Project)
     let sql =
         'SELECT f.*, p.name product_name, u.full_name customer_name, u.email customer_email FROM feedback f JOIN products p ON p.id=f.product_id JOIN users u ON u.id=f.customer_id WHERE f.is_hidden=? AND u.erased_at IS NULL',
       values = [hidden];
@@ -729,6 +848,7 @@ app.get(
       values.push(status);
     }
     if (/^\d{4}-\d{2}-\d{2}$/.test(from)) {
+<<<<<<< HEAD
       sql += ' AND DATE(COALESCE(f.replied_at,f.created_at))>=?';
       values.push(from);
     }
@@ -738,6 +858,18 @@ app.get(
     }
     sql += ' ORDER BY f.created_at DESC';
     const [rows] = await db.execute(sql, values);
+=======
+      sql += ` AND DATE(${activityDate})>=?`;
+      values.push(from);
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(to)) {
+      sql += ` AND DATE(${activityDate})<=?`;
+      values.push(to);
+    }
+    sql += ` ORDER BY ${activityDate} DESC, f.created_at DESC`;
+    const [rows] = await db.execute(sql, values);
+    await FeedbackService.attachThreads(db, rows);
+>>>>>>> fc8e87c (Last push before Close the Project)
     res.json({ feedback: rows });
   })
 );

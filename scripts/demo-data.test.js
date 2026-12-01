@@ -239,7 +239,11 @@ test('DB setup honors the selected database safely and is non-destructive', () =
   const sql = schemaSQL('backline_crm_demo_test');
   assert.ok(sql.includes('USE `backline_crm_demo_test`;'));
   assert.ok(!sql.includes('USE backline_crm;'));
+<<<<<<< HEAD
   assert.equal((sql.match(/CREATE TABLE IF NOT EXISTS/g) || []).length, 12);
+=======
+  assert.equal((sql.match(/CREATE TABLE IF NOT EXISTS/g) || []).length, 13);
+>>>>>>> fc8e87c (Last push before Close the Project)
   assert.match(sql, /CREATE TABLE IF NOT EXISTS survey_lifecycle_history/);
   assert.ok(!/DROP|TRUNCATE/.test(sql));
 });

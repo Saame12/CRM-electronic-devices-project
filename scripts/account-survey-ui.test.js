@@ -25,12 +25,23 @@ test('Completed and expired unanswered surveys can be hidden, reviewed and resto
  assert.equal(vm.runInContext("me={email:'two@test.invalid'};hiddenSurveys().size",c),0);
  storage.set('backline_crm_hidden_surveys_two@test.invalid','bad json');assert.equal(vm.runInContext('hiddenSurveys().size',c),0);
 });
+<<<<<<< HEAD
 test('Account list filters combine name/email/phone, role and status without role editing',()=>{
+=======
+test('Account list filters combine name/email/phone, role and status while limiting role editing to staff',()=>{
+>>>>>>> fc8e87c (Last push before Close the Project)
  const node={innerHTML:'',querySelectorAll:()=>[],classList:{add(){},remove(){}}};
  const c=vm.createContext({document:{querySelector:()=>node,querySelectorAll:()=>[],addEventListener(){}},MutationObserver:class{observe(){}},sessionStorage:{getItem:()=>null},setTimeout:()=>0,clearTimeout(){}});
  for(const f of ['crm-domain.js','customer-fields.js','admin.js','role-ui.js'])vm.runInContext(source(f),c);
  vm.runInContext("me={id:'admin',role:'ADMIN'};accounts=[{id:'admin',name:'Admin',role:'ADMIN',status:'ACTIVE'},{id:'a',name:'An',email:'an@test.invalid',phone:'0901234567',role:'CUSTOMER',status:'ACTIVE'},{id:'b',name:'Binh',role:'MANAGER',status:'LOCKED'}]",c);
+<<<<<<< HEAD
  const html=vm.runInContext('accountPage()',c);assert.ok(!html.includes('data-action="change-role"'));assert.ok(!html.includes('id="role-'));assert.ok(html.includes('id="accountFilters"'));assert.equal((html.match(/data-action="toggle-account-create"/g)||[]).length,2); assert.ok(!html.includes('id="adminAccountForm"'));
+=======
+ const html=vm.runInContext('accountPage()',c);assert.match(html, /data-action="change-role" data-id="b">Chuyển thành Admin/);
+ assert.match(html, /data-action="change-role" data-id="admin" disabled/);
+ assert.doesNotMatch(html, /data-action="change-role" data-id="a"/);
+ assert.match(vm.runInContext("accounts.push({id:'other',role:'ADMIN',status:'ACTIVE'});accountPage()", c), /data-action="change-role" data-id="admin">Chuyển thành Quản lý/);assert.ok(html.includes('id="accountFilters"'));assert.equal((html.match(/data-action="toggle-account-create"/g)||[]).length,2); assert.ok(!html.includes('id="adminAccountForm"'));
+>>>>>>> fc8e87c (Last push before Close the Project)
  const customerForm=vm.runInContext("accountCreateKind='CUSTOMER';accountPage()",c);
  for(const field of ['name','email','phone','password','addr','birthDateText','gender']) assert.ok(customerForm.includes('name="'+field+'"'));
  for(const field of ['need','interests']) assert.ok(!customerForm.includes('name="'+field+'"'));
@@ -40,8 +51,12 @@ test('Account list filters combine name/email/phone, role and status without rol
  assert.equal(vm.runInContext("accountFilters={q:'AN@TEST',role:'CUSTOMER',status:'ACTIVE'};filteredAccounts().length",c),1);
  assert.equal(vm.runInContext("accountFilters.status='LOCKED';filteredAccounts().length",c),0);
  assert.equal(vm.runInContext("accountFilters={q:'090123',role:'',status:''};filteredAccounts().length",c),1);
+<<<<<<< HEAD
  assert.equal(vm.runInContext("accountFilters={q:'',role:'ADMIN',status:''};filteredAccounts().length",c),1);
  assert.match(source('server.mysql.js'),/accounts\/:id\/role'[\s\S]*?status\(405\)/);
+=======
+ assert.equal(vm.runInContext("accountFilters={q:'',role:'ADMIN',status:''};filteredAccounts().length",c),2);
+>>>>>>> fc8e87c (Last push before Close the Project)
 });
 
 test('Manager reply editor prefills safely and offers save/cancel while retaining resolved status',()=>{
